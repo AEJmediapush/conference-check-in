@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" data-host>Ministry Name</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navlinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#information">Conference Information</a>
+      <a href="precheck.html">Pre-Check-In</a>
+      <a href="help.html">Help</a>
+      <a class="btn btn-gold nav-cta" href="precheck.html">Pre-Check-In</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="arch-rule" aria-hidden="true" style="margin-bottom:0"></div>
+    <p class="eyebrow">Registration Help</p>
+    <h1>How Express Entry works</h1>
+    <p>A few quick answers so your arrival goes smoothly.</p>
+  </div>
+</div>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="info-grid" style="grid-template-columns:1fr">
+
+    <div class="info-card">
+      <p class="k">Before conference day</p>
+      <p class="v" style="font-size:1.15rem">Complete your pre-check-in</p>
+      <p style="color:var(--ivory-dim);margin:8px 0 0">Go to <a href="precheck.html" style="color:var(--gilt)">Pre-Check-In</a>, enter the email you used on Eventbrite, and confirm your details. This makes your entry faster — it does not mean you’ve arrived.</p>
+    </div>
+
+    <div class="info-card">
+      <p class="k">What to bring</p>
+      <p class="v" style="font-size:1.15rem">Your Eventbrite QR ticket</p>
+      <p style="color:var(--ivory-dim);margin:8px 0 0">Have the QR code from your Eventbrite ticket ready on your phone. A volunteer scans it once at the door and you’re in.</p>
+    </div>
+
+    <div class="info-card">
+      <p class="k">Can’t find your registration?</p>
+      <p class="v" style="font-size:1.15rem">Check the email address</p>
+      <p style="color:var(--ivory-dim);margin:8px 0 0">Make sure you’re using the same email you registered with on Eventbrite. If it still isn’t found, visit the registration desk when you arrive and a team member will help.</p>
+    </div>
+
+    <div class="info-card">
+      <p class="k">Accessibility</p>
+      <p class="v" style="font-size:1.15rem">Tell us ahead of time</p>
+      <p style="color:var(--ivory-dim);margin:8px 0 0">During pre-check-in, check the box for accessibility assistance and add any notes. Our team will be ready to help when you arrive.</p>
+    </div>
+
+    <div class="info-card">
+      <p class="k">Already scanned once</p>
+      <p class="v" style="font-size:1.15rem">See a team member</p>
+      <p style="color:var(--ivory-dim);margin:8px 0 0">If your ticket shows as already checked in, a volunteer will send you to the registration desk to sort it out quickly.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <small data-host>Ministry Name</small>
+    <div class="foot-links"><a href="index.html">Home</a><a href="precheck.html">Pre-Check-In</a></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script>
+  (function(){ const c=window.CONFERENCE_CONFIG||{};
+    document.querySelectorAll('[data-host]').forEach(el=> el.textContent=c.CONFERENCE_HOST||'Ministry'); })();
+</script>
+</body>
+</html>

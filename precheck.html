@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Check-In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" data-host>Ministry Name</span></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navlinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#information">Conference Information</a>
+      <a href="precheck.html">Pre-Check-In</a>
+      <a href="help.html">Help</a>
+      <a class="btn btn-gold nav-cta" href="precheck.html">Pre-Check-In</a>
+    </div>
+  </div>
+</nav>
+
+<div class="test-ribbon">Test mode — no real registrations are affected. Try <b>birdneka.test@example.com</b></div>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="arch-rule" aria-hidden="true" style="margin-bottom:0"></div>
+    <p class="eyebrow">Conference Pre-Check-In</p>
+    <h1>Confirm your details</h1>
+    <p>Already registered through Eventbrite? Confirm your information before arriving for faster Express Entry.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- STEP 1 — lookup -->
+  <section class="panel" id="lookupPanel">
+    <div class="field">
+      <label for="email">Registration email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" inputmode="email">
+    </div>
+    <div class="field">
+      <label for="order">Order number or ticket ID <span style="color:var(--ivory-faint)">(optional)</span></label>
+      <input id="order" type="text" placeholder="e.g. ORD-1001">
+    </div>
+    <button class="btn btn-gold btn-block" id="lookupBtn">Find my registration</button>
+    <p class="form-error" id="lookupError"></p>
+    <p class="hint">This page is only for people who already registered on Eventbrite. It can’t create new registrations.</p>
+  </section>
+
+  <!-- STEP 2 — confirm/update -->
+  <section class="panel hidden" id="confirmPanel">
+    <div class="found">
+      <span class="tag">✓ Registration found</span>
+      <p class="who" id="foundName">—</p>
+      <p class="ticket">Ticket type: <span id="foundTicket">—</span></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field"><label for="first">First name</label><input id="first" type="text"></div>
+      <div class="field"><label for="last">Last name</label><input id="last" type="text"></div>
+    </div>
+    <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel"></div>
+    <div class="field"><label for="church">Church / Ministry</label><input id="church" type="text"></div>
+    <div class="field-row">
+      <div class="field"><label for="city">City</label><input id="city" type="text"></div>
+      <div class="field"><label for="state">State</label><input id="state" type="text" maxlength="2" style="text-transform:uppercase"></div>
+    </div>
+    <div class="check-row">
+      <input id="assist" type="checkbox">
+      <label for="assist" style="margin:0">I need accessibility assistance</label>
+    </div>
+    <div class="field hidden" id="assistNoteWrap">
+      <label for="assistNote">Assistance notes</label>
+      <textarea id="assistNote" rows="2" placeholder="Anything our team should know"></textarea>
+    </div>
+
+    <button class="btn btn-gold btn-block" id="confirmBtn">Confirm my attendance</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" id="backBtn">Look up a different email</button>
+  </section>
+
+  <!-- STEP 3 — success -->
+  <section class="panel hidden" id="successPanel">
+    <div class="success">
+      <div class="seal" aria-hidden="true">✓</div>
+      <h2>Pre-check-in complete</h2>
+      <p class="name" id="successName">—</p>
+      <p style="color:var(--ivory-dim);max-width:42ch;margin:0 auto">You’re ready for Express Entry. Save your Eventbrite QR ticket and have it ready when you arrive.</p>
+
+      <div class="qr-box"><canvas id="qrCanvas" width="180" height="180"></canvas></div>
+      <p class="hint" style="text-align:center">Test mode: this QR stands in for your Eventbrite ticket. Open <b>scanner.html</b> on another device and scan it.</p>
+
+      <div style="margin-top:22px">
+        <a class="btn btn-gold" href="index.html#information">View conference information</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <small data-host>Ministry Name</small>
+    <div class="foot-links"><a href="index.html">Home</a><a href="help.html">Help</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/precheck.js"></script>
+</body>
+</html>

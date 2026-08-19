@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Center · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dash-body">
+
+<div class="test-ribbon">Test mode — showing fake attendees. <a href="#" id="resetLink">Reset all test check-ins</a></div>
+
+<div class="dash-top">
+  <div class="wrap dash-top-inner">
+    <span class="title">Command Center</span>
+    <span class="live-badge"><span class="status-dot"></span> Live · <span id="clock" class="mono">--:--:--</span></span>
+  </div>
+</div>
+
+<main class="dash-main">
+  <div class="wrap">
+
+    <!-- stat cards -->
+    <div class="stat-grid">
+      <div class="stat"><p class="s-k">Registered</p><p class="s-v mono" id="sRegistered">0</p></div>
+      <div class="stat accent"><p class="s-k">Pre-checked-in</p><p class="s-v mono" id="sPre">0</p></div>
+      <div class="stat green"><p class="s-k">Arrived</p><p class="s-v mono" id="sArrived">0</p><p class="s-sub"><span id="sPct">0</span>% of registered</p></div>
+      <div class="stat"><p class="s-k">Not yet arrived</p><p class="s-v mono" id="sWaiting">0</p></div>
+    </div>
+
+    <div class="dash-cols">
+      <!-- recent check-ins -->
+      <div class="card">
+        <h3>Recent check-ins</h3>
+        <ul class="feed" id="feed"><li class="feed-empty">No arrivals yet. Scan a ticket to see it here in real time.</li></ul>
+      </div>
+      <!-- velocity -->
+      <div class="card">
+        <h3>Check-in velocity</h3>
+        <div class="velocity">
+          <div class="vel"><div class="vn mono" id="v5">0</div><div class="vl">Last 5 min</div></div>
+          <div class="vel"><div class="vn mono" id="v15">0</div><div class="vl">Last 15 min</div></div>
+          <div class="vel"><div class="vn mono" id="v30">0</div><div class="vl">Last 30 min</div></div>
+          <div class="vel"><div class="vn mono" id="v60">0</div><div class="vl">Last hour</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- attendee table -->
+    <div class="card">
+      <div class="dash-actions">
+        <h3 style="margin:0">Attendees</h3>
+        <button class="btn btn-ghost" id="exportBtn" style="min-height:0;padding:9px 16px">Export CSV</button>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-f="all">All</button>
+        <button class="chip" data-f="arrived">Arrived</button>
+        <button class="chip" data-f="waiting">Not arrived</button>
+        <button class="chip" data-f="pre">Pre-checked-in</button>
+        <button class="chip" data-f="notpre">Not pre-checked</button>
+        <button class="chip" data-f="VIP">VIP</button>
+        <button class="chip" data-f="Minister">Minister</button>
+        <button class="chip" data-f="Worker">Worker</button>
+        <button class="chip" data-f="General Admission">General</button>
+      </div>
+      <div class="table-scroll">
+        <table class="att">
+          <thead><tr>
+            <th>Name</th><th>Ticket</th><th>Pre-check</th><th>Arrival</th><th>Check-in time</th><th>Station</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

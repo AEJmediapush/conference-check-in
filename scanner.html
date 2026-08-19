@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Express Check-In · Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="scan-body">
+
+<!-- header -->
+<div class="scan-top">
+  <span class="title">Conference Express Check-In</span>
+  <span class="scan-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Scanner online</span></span>
+</div>
+<div class="scan-sub">
+  <span id="clock" class="mono">--:--</span>
+  <span>Volunteer (Test)</span>
+  <label>Station
+    <select id="station"></select>
+  </label>
+</div>
+
+<!-- camera -->
+<div class="camera-wrap">
+  <div id="reader"></div>
+  <div class="scan-frame" aria-hidden="true">
+    <div class="box">
+      <span class="corner c1"></span><span class="corner c2"></span>
+      <span class="corner c3"></span><span class="corner c4"></span>
+      <span class="scan-line"></span>
+    </div>
+  </div>
+  <div class="camera-msg hidden" id="cameraMsg">
+    <span style="font-size:2rem" aria-hidden="true">◉</span>
+    <p style="margin:0">Camera not available.<br>Use <b>Search attendee</b> or the test buttons below.</p>
+  </div>
+  <p class="scan-prompt">Point camera at attendee QR code</p>
+</div>
+
+<!-- tools -->
+<div class="scan-tools">
+  <button class="btn btn-ghost" id="searchOpen">🔍 Can’t scan? Search attendee</button>
+  <button class="btn btn-ghost" id="soundToggle" aria-pressed="true">🔊 Sound on</button>
+</div>
+
+<!-- TEST-mode simulate panel -->
+<div class="scan-tools" id="testTools" style="border-top:1px dashed var(--line)">
+  <span style="width:100%;text-align:center;font-size:.74rem;color:var(--ivory-faint);letter-spacing:.1em;text-transform:uppercase">Test scan (no camera needed)</span>
+</div>
+
+<!-- full-screen RESULT overlay -->
+<div class="result" id="result" role="alertdialog" aria-live="assertive">
+  <div class="big-ico" id="rIco">✓</div>
+  <p class="verdict" id="rVerdict">Verified</p>
+  <p class="r-name" id="rName">—</p>
+  <p class="r-line" id="rLine1"></p>
+  <p class="r-line" id="rLine2"></p>
+  <div class="r-actions">
+    <button class="btn btn-lg btn-onlight" id="rNext">Next attendee</button>
+    <button class="btn btn-lg btn-outline hidden" id="rHelp">Send to registration help</button>
+  </div>
+</div>
+
+<!-- manual search sheet -->
+<div class="search-sheet" id="searchSheet">
+  <header>
+    <input id="searchInput" type="search" placeholder="Search name, email, order or ticket ID" autocomplete="off">
+    <button class="search-close" id="searchClose" aria-label="Close">✕</button>
+  </header>
+  <div class="results" id="searchResults">
+    <p class="empty-note">Start typing to find an attendee.</p>
+  </div>
+</div>
+
+<!-- confirm manual check-in -->
+<div class="modal" id="confirmModal">
+  <div class="card">
+    <h3>Check in this attendee?</h3>
+    <p class="m-name" id="mName">—</p>
+    <p class="m-sub"><span id="mEmail">—</span> · <span id="mTicket">—</span></p>
+    <button class="btn btn-gold btn-block" id="mConfirm">Confirm check-in</button>
+    <button class="btn btn-ghost btn-block" style="margin-top:10px" id="mCancel">Cancel</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/scanner.js"></script>
+</body>
+</html>

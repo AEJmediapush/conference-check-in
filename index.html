@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference · Express Entry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name" data-host>Ministry Name</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navlinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#information">Conference Information</a>
+      <a href="precheck.html">Pre-Check-In</a>
+      <a href="help.html">Help</a>
+      <a class="btn btn-gold nav-cta" href="precheck.html">Pre-Check-In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow" data-host>Ministry Name</p>
+      <h1 class="hero-title" data-name>Conference Title</h1>
+      <p class="hero-theme" data-theme>Prepare for an encounter.</p>
+      <div class="hero-meta">
+        <span data-date>Month 00, 0000</span><span class="dot"></span>
+        <span data-time>Doors 7:00 AM</span><span class="dot"></span>
+        <span data-location>Venue Name, City, ST</span>
+      </div>
+      <p class="hero-encounter">Come as you are. Come expectant.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="precheck.html">Pre-Check-In</a>
+        <a class="btn btn-ghost" href="index.html#information">View event information</a>
+      </div>
+      <p class="hero-note">Already registered through Eventbrite? Complete your pre-check-in before arriving for faster Express Entry.</p>
+    </div>
+
+    <!-- Prophet photo niche. Drop assets/prophet.jpg in and the photo shows;
+         the face is used exactly as provided (object-position keeps it in frame). -->
+    <figure class="niche">
+      <img src="assets/prophet.jpg" alt="Conference speaker"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <figcaption class="niche-placeholder">
+        <span class="ph-mark">✦</span>
+        <span>Official speaker photo</span>
+        <code>assets/prophet.jpg</code>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- EXPRESS ENTRY (a real 4-step sequence) -->
+<section class="section band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="arch-rule" aria-hidden="true"></div>
+      <p class="eyebrow">Express Conference Entry</p>
+      <h2>Four steps to the fastest way in</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step-num">01</div>
+        <div class="step-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12h6M9 16h6M9 8h2M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+        </div>
+        <h3>Register</h3>
+        <p>Complete your registration through Eventbrite.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">02</div>
+        <div class="step-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Pre-Check-In</h3>
+        <p>Confirm your details before conference day.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">03</div>
+        <div class="step-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg>
+        </div>
+        <h3>Save your QR code</h3>
+        <p>Keep your Eventbrite ticket QR code ready on your phone.</p>
+      </article>
+      <article class="step">
+        <div class="step-num">04</div>
+        <div class="step-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+        </div>
+        <h3>Express Entry</h3>
+        <p>A volunteer scans your ticket and verifies your arrival.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMATION -->
+<section class="section" id="information">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="arch-rule" aria-hidden="true"></div>
+      <p class="eyebrow">Conference Information</p>
+      <h2 data-name>Conference Title</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><p class="k">Date</p><p class="v" data-date>Month 00, 0000</p></div>
+      <div class="info-card"><p class="k">Doors</p><p class="v" data-time>Doors 7:00 AM</p></div>
+      <div class="info-card"><p class="k">Location</p><p class="v" data-location>Venue Name, City, ST</p></div>
+    </div>
+    <div style="margin-top:30px">
+      <div class="notice">
+        <span aria-hidden="true" style="font-size:1.3rem">✦</span>
+        <p style="margin:0">
+          <b>Pre-check-in is not the same as arriving.</b> Confirming your details ahead of
+          time simply makes your entry faster. You’re only fully admitted once a volunteer
+          scans your ticket at the door on conference day.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <div class="brand" style="margin-bottom:10px">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name" data-host>Ministry Name</span>
+      </div>
+      <small data-name>Conference Title</small>
+    </div>
+    <div class="foot-links">
+      <a href="precheck.html">Pre-Check-In</a>
+      <a href="help.html">Help</a>
+      <a href="index.html#information">Information</a>
+    </div>
+    <div class="staff-links">
+      <span style="align-self:center">Volunteers:</span>
+      <a href="scanner.html">Scanner</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script>
+  // Fill conference details from config into every [data-*] slot.
+  (function(){
+    const c = window.CONFERENCE_CONFIG || {};
+    const map = { host:c.CONFERENCE_HOST, name:c.CONFERENCE_NAME, theme:c.CONFERENCE_THEME,
+                  date:c.CONFERENCE_DATE, time:c.CONFERENCE_TIME, location:c.CONFERENCE_LOCATION };
+    Object.entries(map).forEach(([k,v])=>{
+      if(!v) return;
+      document.querySelectorAll('[data-'+k+']').forEach(el=> el.textContent = v);
+    });
+    document.title = (c.CONFERENCE_NAME||'Conference') + ' · Express Entry';
+  })();
+</script>
+</body>
+</html>
